@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anmälan – Julmiddag</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>🎄 Anmälan till Julmiddagen</h1>
+      <p>Fyll i formuläret nedan för att säkra din plats. Du kan även ta med en respektive.</p>
+    </header>
+
+    <form id="regForm" novalidate>
+      <section class="card">
+        <h2>Kontaktuppgifter</h2>
+        <div class="grid">
+          <label class="field">
+            <span>För- och efternamn *</span>
+            <input type="text" name="namn" required placeholder="Ex: Anna Andersson" />
+            <small class="error"></small>
+          </label>
+
+          <label class="field">
+            <span>E‑post *</span>
+            <input type="email" name="email" required placeholder="namn@exempel.se" />
+            <small class="error"></small>
+          </label>
+
+          <label class="field">
+            <span>Telefon</span>
+            <input type="tel" name="telefon" placeholder="+46…" />
+            <small class="error"></small>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Respektive</h2>
+        <label class="switch">
+          <input type="checkbox" id="hasPlusOne" />
+          <span>Jag tar med en respektive</span>
+        </label>
+
+        <div id="plusOneFields" class="grid hidden">
+          <label class="field">
+            <span>Respektives namn *</span>
+            <input type="text" name="respektive_namn" placeholder="Ex: Erik Eriksson" />
+            <small class="error"></small>
+          </label>
+
+          <label class="field">
+            <span>Respektives e‑post</span>
+            <input type="email" name="respektive_email" placeholder="namn@exempel.se" />
+            <small class="error"></small>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Specialkost</h2>
+        <p>Välj det som stämmer, och/eller skriv egen beskrivning.</p>
+
+        <div class="chips">
+          <label><input type="checkbox" name="specialkost" value="Vegetarisk" /> Vegetarisk</label>
+          <label><input type="checkbox" name="specialkost" value="Vegan" /> Vegan</label>
+          <label><input type="checkbox" name="specialkost" value="Glutenfri" /> Glutenfri</label>
+          <label><input type="checkbox" name="specialkost" value="Laktosfri" /> Laktosfri</label>
+          <label><input type="checkbox" name="specialkost" value="Nötfri" /> Nötfri</label>
+          <label><input type="checkbox" name="specialkost" value="Fläskfritt" /> Fläskfritt</label>
+          <label><input type="checkbox" name="specialkost" value="Annat" /> Annat</label>
+        </div>
+
+        <label class="field">
+          <span>Beskrivning/Allergier</span>
+          <textarea name="specialkost_beskrivning" rows="3" placeholder="T.ex. undvik lök, stark mat, citrus…"></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Övrigt</h2>
+        <label class="field">
+          <span>Meddelande (frivilligt)</span>
+          <textarea name="meddelande" rows="3" placeholder="Något du vill tillägga?"></textarea>
+        </label>
+
+        <label class="switch">
+          <input type="checkbox" name="gdpr" required />
+          <span>Jag samtycker till att mina uppgifter används för Julmiddagen *</span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn">Skicka anmälan</button>
+        <p class="hint">* Obligatoriska fält</p>
+      </div>
+
+      <output id="formStatus" role="status" class="status" aria-live="polite"></output>
+    </form>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Julmiddagen • Byggd för enkel anmälan</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
